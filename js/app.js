@@ -13,6 +13,11 @@ import { getDueCount } from './engine/spaced-repetition.js';
 import { CURRICULUM } from './data/curriculum.js';
 import { ACHIEVEMENTS } from './data/achievements-data.js';
 
+// Module loaded successfully - remove loading screen immediately
+// This runs as soon as ALL imports resolve, proving the module system works
+const _loading = document.getElementById('app-loading');
+if (_loading) _loading.remove();
+
 class App {
   constructor() {
     this.router = new Router();
@@ -24,10 +29,6 @@ class App {
   }
 
   init() {
-    // Remove loading screen
-    const loading = document.getElementById('app-loading');
-    if (loading) loading.remove();
-
     try {
       // Check for existing progress
       if (hasExistingProgress()) {

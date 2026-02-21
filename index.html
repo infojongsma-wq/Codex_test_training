@@ -29,17 +29,38 @@
     </div>
   </noscript>
   <script>
-    // Global error handler - show errors on screen instead of silent failure
-    window.addEventListener('error', function(e) {
+    // Error detection for module loading failures
+    // ES module errors are SILENT - they don't trigger window.error
+    // They appear as unhandledrejection events, or not at all (CORS/file://)
+    function showAppError(msg) {
       var loading = document.getElementById('app-loading');
-      if (loading) {
-        loading.innerHTML = '<div style="font-size:2rem;margin-bottom:16px;">⚠️</div>' +
-          '<div style="font-size:1.2rem;font-weight:700;color:#D94F4F;margin-bottom:8px;">Er ging iets mis</div>' +
-          '<div style="color:#6B6B6B;margin-bottom:16px;">De app kon niet worden geladen.</div>' +
-          '<div style="font-size:0.8rem;color:#999;word-break:break-all;">' + (e.message || 'Onbekende fout') + '</div>' +
-          '<button onclick="location.reload()" style="margin-top:16px;padding:12px 24px;background:#E86F2C;color:white;border:none;border-radius:8px;font-size:1rem;cursor:pointer;">Opnieuw proberen</button>';
-      }
+      if (!loading) return;
+      loading.innerHTML =
+        '<div style="font-size:2rem;margin-bottom:16px;">⚠️</div>' +
+        '<div style="font-size:1.2rem;font-weight:700;color:#D94F4F;margin-bottom:8px;">Er ging iets mis</div>' +
+        '<div style="color:#6B6B6B;margin-bottom:12px;">' + (msg || 'De app kon niet worden geladen.') + '</div>' +
+        '<div style="text-align:left;background:#f5f5f5;border-radius:8px;padding:12px;font-size:0.85rem;color:#444;margin-bottom:16px;">' +
+          '<div style="font-weight:600;margin-bottom:8px;">Open de app via een server:</div>' +
+          '<div style="font-family:monospace;font-size:0.8rem;line-height:1.8;">' +
+            '1. Open een terminal in de projectmap<br>' +
+            '2. Typ: <b>python3 -m http.server</b><br>' +
+            '3. Ga naar <b>http://localhost:8000</b>' +
+          '</div>' +
+        '</div>' +
+        '<button onclick="location.reload()" style="padding:12px 24px;background:#E86F2C;color:white;border:none;border-radius:8px;font-size:1rem;cursor:pointer;">Opnieuw proberen</button>';
+    }
+
+    window.addEventListener('error', function(e) { showAppError(e.message); });
+    window.addEventListener('unhandledrejection', function(e) {
+      showAppError(e.reason && e.reason.message ? e.reason.message : 'Module kon niet worden geladen');
     });
+
+    // Timeout: if after 5 seconds the app hasn't loaded, show help
+    setTimeout(function() {
+      if (document.getElementById('app-loading')) {
+        showAppError('De app kon niet laden. Waarschijnlijk open je het bestand direct (file://).');
+      }
+    }, 5000);
   </script>
   <script type="module" src="js/app.js"></script>
 </body>
