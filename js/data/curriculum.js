@@ -66,42 +66,42 @@ export const CURRICULUM = [
         title: 'Formeel & informeel',
         description: 'Usted vs tú, ¿cómo está?',
         estimatedMinutes: 5,
-        vocabularyIds: ['v026', 'v027', 'v028', 'v029']
+        vocabularyIds: ['v025', 'v026', 'v027', 'v028']
       },
       {
         id: 2,
         title: 'Hoe gaat het?',
         description: 'Bien, muy bien, regular, mal...',
         estimatedMinutes: 5,
-        vocabularyIds: ['v030', 'v031', 'v032', 'v033', 'v034']
+        vocabularyIds: ['v029', 'v030', 'v031', 'v032', 'v033']
       },
       {
         id: 3,
         title: 'Beleefde uitdrukkingen',
         description: 'Con permiso, no se preocupe...',
         estimatedMinutes: 5,
-        vocabularyIds: ['v035', 'v036', 'v037', 'v038', 'v039']
+        vocabularyIds: ['v034', 'v035', 'v036', 'v037']
       },
       {
         id: 4,
         title: 'Getallen 1-10',
         description: 'Uno, dos, tres, cuatro, cinco...',
         estimatedMinutes: 5,
-        vocabularyIds: ['v040', 'v041', 'v042', 'v043', 'v044']
+        vocabularyIds: ['v038', 'v039', 'v040', 'v041', 'v042', 'v043', 'v044', 'v045', 'v046', 'v047']
       },
       {
         id: 5,
         title: 'Getallen 11-20',
         description: 'Once, doce, trece...',
         estimatedMinutes: 5,
-        vocabularyIds: ['v050', 'v051', 'v052', 'v053', 'v054']
+        vocabularyIds: ['v048', 'v049', 'v050', 'v051', 'v052', 'v053', 'v054', 'v055', 'v056', 'v057']
       },
       {
         id: 6,
         title: 'Week 2 Herhaling',
         description: 'Alles van deze week oefenen!',
         estimatedMinutes: 6,
-        vocabularyIds: ['v026', 'v030', 'v035', 'v040', 'v041', 'v050'],
+        vocabularyIds: ['v025', 'v029', 'v034', 'v038', 'v039', 'v048'],
         isReview: true
       }
     ]

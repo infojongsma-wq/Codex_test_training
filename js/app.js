@@ -24,13 +24,27 @@ class App {
   }
 
   init() {
-    // Check for existing progress
-    if (hasExistingProgress()) {
-      this.progress = loadProgress();
-      checkAndUpdateStreak(this.progress);
-      saveProgress(this.progress);
-      this.setupApp();
-    } else {
+    // Remove loading screen
+    const loading = document.getElementById('app-loading');
+    if (loading) loading.remove();
+
+    try {
+      // Check for existing progress
+      if (hasExistingProgress()) {
+        this.progress = loadProgress();
+        if (this.progress) {
+          checkAndUpdateStreak(this.progress);
+          saveProgress(this.progress);
+          this.setupApp();
+        } else {
+          // Corrupted data, start fresh
+          this.showOnboarding();
+        }
+      } else {
+        this.showOnboarding();
+      }
+    } catch (e) {
+      console.error('App init error:', e);
       this.showOnboarding();
     }
   }
